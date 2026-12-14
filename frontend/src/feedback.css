@@ -1,0 +1,48 @@
+#file-drop:not([hidden]) {
+  position:fixed;
+  inset:20px;
+  z-index:9999;
+  pointer-events:none;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:12px;
+  border-radius:28px;
+  border:2px solid #58efbc;
+  background:#060707ca;
+  backdrop-filter:blur(14px);
+  box-shadow:inset 0 0 80px #51eeb513;
+}
+#file-drop strong {font-size:clamp(26px,4vw,60px);color:#82ffce}
+#file-drop span {font-size:18px;color:#eee}
+.build-meter {display:flex;align-items:center;gap:24px;border-radius:16px;padding:8px 14px;background:#ffffff06;margin-top:22px}
+.build-meter output {font:600 clamp(32px,4vw,54px)/1.3 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.build-meter progress {flex:1;min-width:0;height:9px;position:relative}
+.build-meter progress::-webkit-progress-value {background:linear-gradient(90deg,#20b982,#80ffcf)}
+.build-meter.done output {color:#80ffcf}
+@media (prefers-reduced-motion:no-preference) {
+  #file-drop:not([hidden]) {animation:drop-in .23s ease-out}
+  .build-meter:not(.done):not(.idle) progress::after {
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 40%,#ffffff38,transparent 60%);
+    animation:bar-light 2.4s infinite;
+  }
+}
+@keyframes bar-light {from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes drop-in {from{opacity:0;transform:scale(.985)}}
+
+.live-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0;
+  color:#b4b4b4;
+  font-size:clamp(12px,1.4vw,14px);
+}
+.live-stats strong {
+  display:block;
+  margin-top:5px;
+  color:#fff;
+  font-size:clamp(15px,2vw,22px);
+  font-variant-numeric:tabular-nums;
+}

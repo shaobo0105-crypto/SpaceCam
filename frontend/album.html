@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1015">
+  <title>3D 相册</title>
+</head>
+<body class="album">
+  <main id="library" class="wrap">
+    <header><div><span class="eyebrow">SPACECAM</span><h1>3D 相册</h1></div>
+      <label class="button primary" for="import">＋ 导入模型</label>
+      <input id="import" type="file" hidden>
+    </header>
+    <nav><button id="local" aria-pressed="true">在手机上</button><button id="pc" aria-pressed="false">从电脑查看</button></nav>
+    <form id="connect" hidden>
+      <p>连接同一 Wi-Fi 或手机热点，填入电脑端顶部的「3D 相册地址」。</p>
+      <div><input id="address" inputmode="url" aria-label="电脑地址" placeholder="192.168.1.10:8765" required><button>连接</button></div>
+    </form>
+    <p id="message" role="status"></p>
+    <section id="shelf"></section>
+    <dialog id="remove-dialog"><p></p><form method="dialog"><button value="cancel">取消</button><button value="delete">移除副本</button></form></dialog>
+  </main>
+  <div id="preview" hidden></div>
+  <script type="module" src="/src/album.js"></script>
+</body></html>

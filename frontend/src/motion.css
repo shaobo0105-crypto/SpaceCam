@@ -1,0 +1,64 @@
+/* Selection belongs to fields and copyable information, never to the shell. */
+body{user-select:none;-webkit-user-select:none}
+input,textarea,select,[contenteditable=true],.error,.scan-report,.toast,.monitor,#upload-error{user-select:text;-webkit-user-select:text}
+a,img,svg{-webkit-user-drag:none}
+:is(input,textarea,.error,.scan-report,.toast,.monitor,#upload-error)::selection,.scan-report ::selection,.monitor ::selection{background:#545454;color:white}
+
+.nav nav{position:relative;isolation:isolate}
+.nav nav .glider{position:absolute;left:0;top:5px;height:40px;z-index:-1;pointer-events:none;opacity:0;
+ border:1px solid #ffffff13;border-radius:28px;background:linear-gradient(#343434,#242424);
+ box-shadow:inset 0 1px #ffffff0c,0 4px 14px #0002;
+ transition:transform .48s cubic-bezier(.18,.86,.21,1),width .45s cubic-bezier(.18,.86,.21,1),opacity .22s}
+.nav nav a.active:not(.brand){background:transparent}
+.nav nav a:not(.active):hover{background:#ffffff09}
+.nav nav a{transition:color .2s,background .28s}
+.nav nav a svg,.utility svg,.intro-copy .button svg{transition:transform .42s cubic-bezier(.16,.84,.2,1)}
+.nav nav a:hover svg,.intro-copy .button:hover svg{transform:translateY(-1px) scale(1.08)}
+.utility a[href="#settings"]:hover svg{transform:rotate(45deg)}
+#tide{transition:opacity .65s}
+.intro-copy{position:relative;isolation:isolate}
+.intro-copy>div:first-child{z-index:1}
+.showcase{position:absolute;right:-2%;width:61%;height:94%;overflow:hidden;pointer-events:none;
+ mask-image:radial-gradient(ellipse 54% 55% at 51% 50%,black 19%,#000c 52%,transparent 95%);
+ opacity:0;transform:translateY(12px) scale(.97);transition:opacity .54s,transform .72s cubic-bezier(.18,.78,.2,1)}
+.showcase.visible{opacity:1;transform:none}
+.showcase>div,.showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.showcase img{filter:saturate(.8) contrast(1.04) brightness(.84)}
+.showcase:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#0000 1px,#08080880 1.55px) 0 0/3.4px 3.4px;
+ mask-image:radial-gradient(ellipse 50% 52%,transparent 32%,black 79%)}
+@media(max-width:930px){.showcase{width:50%;height:75%}}
+@media(max-width:740px){.showcase{display:none}}
+.card,.levels label,.intro-copy .button{position:relative;isolation:isolate}
+.card,.recent .card,.levels label{transition:transform .38s cubic-bezier(.17,.76,.24,1),border-color .25s,background .36s,box-shadow .35s}
+.card:hover,.recent .card:hover,.card:focus-within,.levels label:hover{border-color:#ffffff45;background:#1a1a1a;box-shadow:inset 0 1px #ffffff0a,0 18px 28px #0003}
+.card.complete:hover,.recent .card:hover{transform:translateY(-4px)}
+:is(.card,.levels label,.intro-copy .button)::after{content:"";z-index:2;position:absolute;pointer-events:none;inset:0;border-radius:inherit;opacity:0;
+ background:radial-gradient(230px circle at var(--spotX) var(--spotY),#ffffff12,transparent 80%);
+ transition:opacity .3s}
+:is(.card,.levels label,.intro-copy .button).lit::after{opacity:1}
+.intro-copy .primary.lit::after{background:radial-gradient(100px circle at var(--spotX) var(--spotY),#fff9,transparent)}
+.card.complete>a:has(>img){display:block;overflow:hidden;border-radius:14px;margin-bottom:.85rem}
+.card.complete>a>img{margin-bottom:0;display:block}
+.card img{transition:transform .74s cubic-bezier(.19,.76,.17,1),filter .4s}
+.card.lit img{transform:scale(1.16) translate(var(--driftX),var(--driftY));filter:brightness(1.09)}
+.recent .card a>svg{transition:transform .36s}
+.recent .card.lit a>svg{transform:translateX(3px)}
+.viewport .landing-cover{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;filter:brightness(.52);
+ pointer-events:none;transition:opacity .68s,filter .7s,transform 1.2s cubic-bezier(.25,.7,.18,1)}
+.viewport .landing-cover.leaving{opacity:0;filter:brightness(.5) blur(14px);transform:scale(1.16)}
+:root{view-transition-name:none}
+#app{view-transition-name:page}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,.8,.19,1)}
+::view-transition-old(*),::view-transition-new(*){object-fit:cover;overflow:clip;border-radius:14px}
+::view-transition-old(page),::view-transition-new(page){object-fit:fill;border-radius:0;mix-blend-mode:normal;transform-origin:center 25%}
+::view-transition-group(page){animation:none}
+::view-transition-old(page){animation:leave-page .26s cubic-bezier(.34,0,.42,1) both}
+::view-transition-new(page){animation:enter-page .46s .035s cubic-bezier(.18,.75,.19,1) both}
+:root[data-direction=back]{--travel:-1}
+:root[data-direction=forward]{--travel:1}
+@keyframes leave-page{to{opacity:0;transform:translateX(calc(-24px * var(--travel))) scale(.987)}}
+@keyframes enter-page{from{opacity:0;transform:translateX(calc(32px * var(--travel))) translateY(8px) scale(.988)}to{opacity:1;transform:none}}
+:root.still *, :root.still *::after,:root.still *::before{animation:none!important;transition:none!important}
+:root.still .card:hover,:root.still .button:hover,:root.still button:hover,:root.still svg{transform:none!important}
+

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060606"><link rel="icon" href="../assets/SpaceCam.ico">
+<title>SpaceCam 7.0</title>
+</head>
+<body>
+<canvas id="tide" aria-hidden="true"></canvas>
+<header class="top"><div class="wrap nav">
+<a class="brand" href="#home"><img id="mark" src="../assets/SpaceCam-icon.png" alt="">SpaceCam</a>
+<nav aria-label="主导航"><a href="#home" data-icon="home">首页</a><a href="#scan" data-icon="upload">导入素材</a><a href="#tasks" data-icon="pulse">构建任务</a><a href="#spaces" data-icon="grid">作品库</a></nav>
+<div class="utility"><span id="connection" class="status">连接中</span>
+<button id="shortcut" title="快捷指令  Ctrl K" aria-label="快捷指令" data-icon="task"></button>
+<a href="#settings" title="设置" aria-label="设置" data-icon="settings"></a></div>
+</div></header>
+<main id="app" class="wrap"></main>
+<dialog id="commands"><form><input type="search" aria-label="快捷指令" placeholder="输入指令，例如「导入素材」"><button>执行</button></form><div class="actions"></div><p class="subtle"></p></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<div id="intro"><canvas width="850" height="460"></canvas><div><b>SpaceCam</b><p>Capture Reality. Relive Space.</p><span>捕捉现实，重现空间。</span></div></div>
+<script type="module" src="/src/app.js"></script></body></html>

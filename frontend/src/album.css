@@ -1,0 +1,40 @@
+.album{background:radial-gradient(ellipse 95% 340px at 92% -90px,#1e413d,transparent),#0c1015;min-height:100vh}
+.album main{padding:1.3rem 0 2rem;max-width:740px}
+.album header,.album nav,.album form div,.album article footer,.album dialog form{display:flex;align-items:center;gap:.5rem}
+.album header{justify-content:space-between}
+.album h1{font-size:2rem;margin:.15rem 0 0;letter-spacing:-.03em}
+.eyebrow{color:var(--mint);font-weight:700;font-size:.7rem;letter-spacing:.21em}
+.album button,.album .button{font-size:.9rem;min-height:42px;padding:.48rem .8rem}
+.album nav{margin:1.4rem 0 1rem;padding:.25rem;border:1px solid var(--line);background:#0a1017;border-radius:.85rem}
+.album nav button{flex:1;background:transparent;border-color:transparent;color:var(--muted);white-space:nowrap}
+.album nav button[aria-pressed=true]{background:#203335;color:var(--mint);font-weight:650}
+.album p{font-size:.88rem;color:var(--muted);overflow-wrap:anywhere}
+.album #message.error{color:#ffb6ab}
+#connect{margin-bottom:1rem}
+#connect input{border-radius:.6rem;padding:.62rem;background:#131d26;color:white;font-size:1rem;border:1px solid #35424c;flex:1;min-width:0}
+#shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:1rem}
+.album article{border:1px solid var(--line);border-radius:1rem;background:var(--panel);overflow:hidden;min-width:0}
+.album .cover{position:relative;width:100%;aspect-ratio:1.95;background:radial-gradient(ellipse at 20% 90%,#24544d,transparent),#192936;border:none;padding:0;border-radius:0;font-weight:bold;letter-spacing:.12em;font-size:1.2rem;color:var(--mint)}
+.cover img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
+.cover span{position:absolute;bottom:.65rem;left:.8rem;background:#081416d9;font-size:.78rem;letter-spacing:0;border-radius:2rem;padding:.35rem .8rem}
+.album article footer{padding:.85rem;justify-content:space-between}
+.album footer div{min-width:0}
+.album h2{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.album footer p{font-size:.78rem;margin:.2rem 0 0}
+.album footer button{font-size:.8rem;flex:none}
+.album dialog{background:#15222d;border-radius:1rem;border:1px solid var(--line);width:min(92%,340px)}
+.album dialog::backdrop{background:#02060bbd}
+.album dialog form{justify-content:flex-end}
+.album .empty{background:linear-gradient(160deg,#1b3136,#10181f);padding:2rem 1rem;text-align:center;border-radius:1rem;border:1px solid #28443f}
+.empty svg{width:64px;stroke:var(--mint);fill:#91efdb0a;stroke-width:1.4;stroke-linejoin:round;margin-bottom:1rem}
+.empty p{margin:.75rem auto 1.3rem;max-width:21em}
+.album .viewer{height:100vh;height:100dvh;border:none;border-radius:0}
+.album .viewport{height:auto;min-height:0;flex:1}
+.album .viewer-bar{flex-wrap:nowrap;padding:.5rem;gap:.35rem}
+.album .viewer-bar .actions{width:auto;gap:.35rem}
+.album .viewer-bar button,.album .viewer-bar .button{font-size:.8rem;padding:.45rem .6rem}
+.album #radius-hint,.album #viewer-help{display:none}
+.album .viewer-radius{grid-template-columns:max-content minmax(0,1fr) 3rem}
+.album .tour{gap:.25rem;bottom:.6rem;font-size:.74rem}
+.album .tour button{padding:.45rem .65rem;font-size:.77rem}
+@media(max-width:330px){.album .viewer-title{display:none}.album .viewer-bar{justify-content:space-between}.album .tour{gap:.1rem}.album .tour button{padding:.35rem}}

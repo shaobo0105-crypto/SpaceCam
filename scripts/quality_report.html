@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceCam · 画质对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0a0a0b;color:#f6f6f6;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;max-width:1220px;padding:24px}
+header,nav,.sides,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #303030;padding-bottom:15px}strong{font-size:21px;letter-spacing:-.04em}strong:before{content:'◈';margin-right:9px;color:#39e3ad}
+h1{font-size:clamp(22px,3vw,34px);margin:20px 0 0;letter-spacing:-.03em}
+p{margin:.3em 0 1em}p,small,footer{color:#acacb0}button,select{background:#19191a;color:inherit;border:1px solid #414143;border-radius:10px;font:inherit;padding:7px 12px;cursor:pointer}button:hover{background:#2b2b2c}button:focus-visible,select:focus-visible{outline:2px solid white}
+.sides{margin:14px 0}.sides div,nav div{display:flex;gap:8px;align-items:center}#window{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#171719;touch-action:none;cursor:ew-resize;user-select:none}
+img{width:100%;height:100%;position:absolute;top:0;left:0;pointer-events:none}
+#one{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}#line{position:absolute;left:var(--pos);top:0;bottom:0;border-left:2px solid white;pointer-events:none;filter:drop-shadow(0 1px 3px #333)}
+#line:after{content:"‹  ›";white-space:pre;position:absolute;top:50%;left:-21px;line-height:38px;width:40px;text-align:center;font-size:19px;background:white;color:#161616;border-radius:50%}
+input{width:100%;accent-color:#cececf}footer{font-size:13px;margin-bottom:24px}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:14px;white-space:nowrap;text-align:right}th,td{padding:10px;border-bottom:1px solid #333}th{color:#aaa;font-weight:400}td:first-child,th:first-child{text-align:left}section{overflow:auto;margin-bottom:18px}
+@media(max-width:600px){body{padding:12px}button,select{font-size:13px;padding:7px}.sides div{gap:4px}}
+</style>
+<header><strong>SpaceCam</strong><small>本地评测　/　Splatfacto　·　24,000 步</small></header>
+<h1>同一机位，三档训练分辨率</h1>
+<p id="info"></p>
+<nav><div><button id="prev" aria-label="上一张">←</button><select id="frames" aria-label="选择测试帧"></select><button id="next" aria-label="下一张">→</button></div><div><button id="compare">720p 对 1080p</button><button id="denoise">1080p 去浮影前后</button><button id="source">原片对 1080p</button></div></nav>
+<div class="sides"><div>左<select id="left" aria-label="左侧画面"></select></div><div>右<select id="right" aria-label="右侧画面"></select></div></div>
+<div id="window" style="--pos:50%"><img id="two" alt="右侧画面"><img id="one" alt="左侧画面"><div id="line"></div></div>
+<input type="range" id="pos" min="0" max="100" aria-label="划分左右对比" value="50">
+<footer><span id="a"></span><span>拖动分界线比较细节</span><span id="b"></span></footer>
+<h2>全部测试机位的平均值</h2>
+<section><table><thead><tr><th>版本</th><th>PSNR ↑</th><th>SSIM ↑</th><th>梯度误差 ↓</th><th>高斯数</th></tr></thead><tbody id="scores"></tbody></table></section>
+<p>所有模型都按相同原始分辨率和相同实拍机位渲染。原片为去畸变后的测试帧。PSNR 衡量像素误差，SSIM 衡量结构相似度，梯度误差衡量相邻像素间的变化与原片相差多少。三项均会受运动和反射影响，无法单独衡量浮影。原版按导出阈值过滤透明点，去浮影版本直接载入副本 PLY。该场景的部分测试帧也用于挑选 720p 去浮影参数，结果仅供本场景比较。</p>
+<script>
+const title=r=>r.height+'p'+(r.tag.endsWith('-track')?' 去浮影':'');const runs=/*RESULTS*/[], $=id=>document.getElementById(id), rows=runs[0].frames;
+$('info').textContent=runs[0].train+' 张训练画面，'+rows.length+' 张保留画面。每个机位均未参与高斯训练。';
+rows.forEach((r,i)=>$('frames').add(new Option((i+1)+' / '+rows.length+'　'+r.frame,i)));
+for(const id of ['left','right']){
+ $(id).add(new Option('原片','ref'));
+ for(const r of runs) $(id).add(new Option(title(r),r.tag));
+}
+for(const r of runs){
+ const tr=$('scores').insertRow(),m=r.metrics;
+ for(const t of [title(r),m.psnr.toFixed(2)+' dB',m.ssim.toFixed(4),m.gradient.toFixed(3),r.gaussians.toLocaleString()])tr.insertCell().textContent=t;
+}
+function render(){
+ const i=+$('frames').value;
+ for(const [which,img,field] of [['left','one','a'],['right','two','b']]){
+  const tag=$(which).value, f=runs.find(r=>r.tag===tag)?.frames[i];
+  $(img).src=tag+'-'+i+'.png';
+  $(field).textContent=f?title(runs.find(r=>r.tag===tag))+' · '+f.psnr.toFixed(2)+' dB · SSIM '+f.ssim.toFixed(3):'原片';
+ }
+}
+function pair(left,right){$('left').value=left;$('right').value=right;render()}
+$('frames').value=Math.min(7,rows.length-1);pair('720','1080');
+$('compare').onclick=()=>pair('720','1080');$('source').onclick=()=>pair('ref','1080');
+for(const id of ['frames','left','right']) $(id).onchange=render;
+document.querySelector('#denoise').onclick=()=>pair('1080','1080-track');function step(d){$('frames').value=(+$('frames').value+d+rows.length)%rows.length;render()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+const box=$('window'),slider=$('pos');
+slider.oninput=()=>box.style.setProperty('--pos',slider.value+'%');
+function slide(e){const b=box.getBoundingClientRect();slider.value=100*(e.clientX-b.left)/b.width;slider.oninput()}
+box.onpointerdown=e=>{box.setPointerCapture(e.pointerId);slide(e)};
+box.onpointermove=e=>{if(box.hasPointerCapture(e.pointerId))slide(e)};
+</script></html>
+

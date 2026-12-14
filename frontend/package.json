@@ -1,0 +1,17 @@
+{
+  "name": "spacecam",
+  "version": "7.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:album": "vite build --config vite.album.js"
+  },
+  "devDependencies": {
+    "vite": "7.3.2"
+  },
+  "dependencies": {
+    "@sparkjsdev/spark": "2.4.0",
+    "three": "0.180.0"
+  }
+}
